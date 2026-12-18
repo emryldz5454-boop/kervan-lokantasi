@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kervan Lokantası | Anadolu mutfağı</title>
+  <meta name="description" content="Kervan Lokantası: odun ateşinde pişen yemekler, günlük taze mezeler ve ev yapımı tatlılar.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top">Kervan Lokantası</a>
+    <nav aria-label="Ana menü">
+      <a href="#menu">Menü</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#rezervasyon">Rezervasyon</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Sofra kurulur, sohbet uzar.</h1>
+        <p class="lead">Odun ateşinde pişen yemekler, her sabah hazırlanan mezeler ve ev yapımı tatlılar.</p>
+        <a class="btn" href="#rezervasyon">Masa ayırt</a>
+      </div>
+      <div class="hero-board" aria-label="Bugünün sofrası">
+        <h2>Bugünün sofrası</h2>
+        <ul>
+          <li><span>Testi kebabı</span><span>420 ₺</span></li>
+          <li><span>Mercimek çorbası</span><span>110 ₺</span></li>
+          <li><span>Kuru fasulye, pilav</span><span>260 ₺</span></li>
+          <li><span>Höşmerim</span><span>130 ₺</span></li>
+        </ul>
+        <p class="note">Tüm yemeklerde ekmek ve ayran ikramdır.</p>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <h2>Menü</h2>
+      <div class="tabs" role="tablist" aria-label="Menü kategorileri">
+        <button class="tab active" role="tab" data-filter="hepsi" aria-selected="true">Hepsi</button>
+        <button class="tab" role="tab" data-filter="meze" aria-selected="false">Mezeler</button>
+        <button class="tab" role="tab" data-filter="ana" aria-selected="false">Ana yemekler</button>
+        <button class="tab" role="tab" data-filter="tatli" aria-selected="false">Tatlılar</button>
+      </div>
+      <ul class="menu-list">
+        <li data-cat="meze"><div><h3>Haydari</h3><p>Süzme yoğurt, nane, sarımsak.</p></div><span>90 ₺</span></li>
+        <li data-cat="meze"><div><h3>Acılı ezme</h3><p>Közlenmiş biber, ceviz, nar ekşisi.</p></div><span>85 ₺</span></li>
+        <li data-cat="meze"><div><h3>Sarma</h3><p>Zeytinyağlı asma yaprağı, 6 adet.</p></div><span>120 ₺</span></li>
+        <li data-cat="ana"><div><h3>Testi kebabı</h3><p>Dana kuşbaşı, sebze, mühürlü testide.</p></div><span>420 ₺</span></li>
+        <li data-cat="ana"><div><h3>Kuzu tandır</h3><p>Odun ateşinde 6 saat, pilav ile.</p></div><span>540 ₺</span></li>
+        <li data-cat="ana"><div><h3>Mantı</h3><p>Elde açılmış hamur, yoğurt ve tereyağı.</p></div><span>240 ₺</span></li>
+        <li data-cat="tatli"><div><h3>Höşmerim</h3><p>Irmak helvası, dondurma, sıcak.</p></div><span>130 ₺</span></li>
+        <li data-cat="tatli"><div><h3>Kabak tatlısı</h3><p>Tahin ve ceviz ile.</p></div><span>110 ₺</span></li>
+      </ul>
+    </section>
+
+    <section id="hakkimizda" class="section about">
+      <h2>Hakkımızda</h2>
+      <p>Kervan Lokantası 1998'den beri aynı ailenin mutfağında çalışıyor. Malzemeyi yerel üreticilerden alıyor, yemekleri gün içinde küçük partiler halinde pişiriyoruz.</p>
+      <dl class="info">
+        <div><dt>Adres</dt><dd>Atatürk Cad. No: 12, Merkez</dd></div>
+        <div><dt>Saatler</dt><dd>Her gün 11.00 – 22.00</dd></div>
+        <div><dt>Telefon</dt><dd>0 (386) 000 00 00</dd></div>
+      </dl>
+    </section>
+
+    <section id="rezervasyon" class="section">
+      <h2>Rezervasyon</h2>
+      <form id="rezervasyon-form" novalidate>
+        <label>Ad soyad
+          <input type="text" name="ad" required autocomplete="name">
+        </label>
+        <label>Tarih
+          <input type="date" name="tarih" required>
+        </label>
+        <label>Kişi sayısı
+          <input type="number" name="kisi" min="1" max="12" value="2" required>
+        </label>
+        <button class="btn" type="submit">Rezervasyonu gönder</button>
+        <p id="form-mesaj" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Kervan Lokantası. Bu site eğitim amaçlı örnek bir projedir.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

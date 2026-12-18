@@ -1,0 +1,105 @@
+:root {
+  --tile: #1f3a5f;
+  --saffron: #e0a526;
+  --chalk: #f3f5f2;
+  --ink: #1b1f24;
+  --pomegranate: #8e2a3a;
+  --line: #c9d1d8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  background: var(--chalk);
+  color: var(--ink);
+  line-height: 1.6;
+}
+/* DEĞİŞİKLİK 2 (Başlık): Başlık yazı stilini değiştirdim ve rengini sarı yaptım. */
+h1, h2, h3, .logo { font-family: "Young Serif", Georgia, serif; font-weight: 400; margin: 0; }
+a { color: yellow; }
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; }
+
+.site-header {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding: 18px 6vw; background: var(--tile); color: var(--chalk);
+}
+.logo { font-size: 1.4rem; text-decoration: none; }
+.site-header nav { display: flex; gap: 24px; }
+.site-header nav a { text-decoration: none; }
+.site-header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+.hero {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center;
+  padding: 72px 6vw; background: var(--tile); color: var(--chalk);
+}
+/* DEĞİŞİKLİK 3 (Cümle): Hero altındaki cümlenin rengini ve boyutunu değiştirdim mor yaptım. */
+.lead { font-size: calibri 1.25rem; max-width: 34em; margin: 0 0 28px; color:purple; }
+
+/* DEĞİŞİKLİK 1 (Buton): Arka plan rengini safrandan siyaha (black), yazı boyutunu 1rem'den 1.5rem'e çıkardım. */
+.btn {
+  display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+  background: var(black); color: var(black);
+  padding: 14px 28px; border-radius: 4px; font: 600 1.5rem "Instrument Sans", sans-serif;
+  transition: transform .15s ease, background .15s ease;
+}
+.btn:hover { background: black; transform: translateY(-2px); }
+
+.hero-board {
+  background: var(--chalk); color: var(--ink); padding: 28px; border-radius: 4px;
+  border-top: 6px solid var(--saffron);
+}
+.hero-board h2 { font-size: 1.4rem; margin-bottom: 12px; }
+.hero-board ul { list-style: none; margin: 0; padding: 0; }
+.hero-board li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.note { font-size: .9rem; color: #4a5560; margin: 14px 0 0; }
+
+.section { padding: 64px 6vw; max-width: 980px; margin: 0 auto; }
+.section h2 { font-size: 2rem; margin-bottom: 24px; color: var(--tile); }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.tab {
+  background: transparent; border: 1.5px solid var(--tile); color: var(--tile);
+  padding: 8px 18px; border-radius: 999px; font: 500 .95rem "Instrument Sans", sans-serif; cursor: pointer;
+}
+.tab:hover { background: rgba(31, 58, 95, .08); }
+.tab.active { background: var(--tile); color: var(--chalk); }
+
+.menu-list { list-style: none; margin: 0; padding: 0; }
+.menu-list li {
+  display: flex; justify-content: space-between; gap: 24px; align-items: baseline;
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.menu-list h3 { font-size: 1.15rem; }
+.menu-list p { margin: 2px 0 0; color: #4a5560; }
+.menu-list span { font-weight: 600; color: var(--pomegranate); white-space: nowrap; }
+.menu-list li[hidden] { display: none; }
+
+.about p { max-width: 62ch; }
+.info { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; margin: 32px 0 0; }
+.info dt { font-weight: 600; color: var(--pomegranate); }
+.info dd { margin: 0; }
+
+form { display: grid; gap: 18px; max-width: 460px; }
+label { display: grid; gap: 6px; font-weight: 500; }
+input {
+  padding: 12px; border: 1.5px solid var(--line); border-radius: 4px;
+  font: inherit; background: #fff;
+}
+input:focus { border-color: var(--tile); }
+input.error { border-color: var(--pomegranate); }
+#form-mesaj { margin: 0; min-height: 1.5em; font-weight: 500; }
+#form-mesaj.hata { color: var(--pomegranate); }
+#form-mesaj.ok { color: var(--tile); }
+
+.site-footer { padding: 28px 6vw; background: var(--ink); color: #aab4bd; text-align: center; }
+.site-footer p { margin: 0; font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding: 48px 6vw; }
+  .section { padding: 48px 6vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
